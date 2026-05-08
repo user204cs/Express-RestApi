@@ -22,12 +22,12 @@ app.use(jsonValidator);
 
 // ── 5. ROUTES PUBLIQUES ──────────────────────────────────────────
 const studentsRouter = require("./routes/students");
-app.use("/students", studentsRouter);
+app.use("/api/students", studentsRouter);
 
 // ── 6. ROUTES ADMIN (protégées par clé API) ──────────────────────
 // adminAuth branché UNIQUEMENT sur ce préfixe
 const adminAuth = require("./middlewares/adminAuth");
-app.use("/admin/students", adminAuth, studentsRouter);
+app.use("/admin/api/students", adminAuth, studentsRouter);
 
 // ── 7. 404 ───────────────────────────────────────────────────────
 // Après toutes les routes : capte ce qu'aucune route n'a matché

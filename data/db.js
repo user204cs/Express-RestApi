@@ -1,11 +1,13 @@
-const Student = require("../models/Student");
+const mongoose = require("mongoose");
 
-const students = [
-  new Student({ name: "Aïcha Benali",  filiere: "Informatique",  notes: [14, 16, 18, 15] }),
-  new Student({ name: "Mehdi Tazi",    filiere: "Informatique",  notes: [12, 10, 14, 11] }),
-  new Student({ name: "Sara El Fassi", filiere: "Mathématiques", notes: [18, 19, 17, 20] }),
-  new Student({ name: "Youssef Alami", filiere: "Mathématiques", notes: [8,  11,  9, 10] }),
-  new Student({ name: "Nadia Chraibi", filiere: "Physique",      notes: [13, 15, 14, 16] }),
-];
+const connectDB = async () => {
+  try {
+    const conn = await mongoose.connect(process.env.MONGO_URI);
+    console.log(`✅ MongoDB Connecté: ${conn.connection.host}`);
+  } catch (error) {
+    console.error(`❌ Erreur MongoDB: ${error.message}`);
+    process.exit(1);
+  }
+};
 
-module.exports = { students };
+module.exports = connectDB;
